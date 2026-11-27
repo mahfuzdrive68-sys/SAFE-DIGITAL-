@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071b17">
+  <meta name="description" content="SAFE DIGITAL — A Better World to Share">
+  <title>SAFE DIGITAL — A Better World to Share</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23091e19'/%3E%3Cpath d='M50 13 82 31v38L50 87 18 69V31z' fill='none' stroke='%2334c98b' stroke-width='6'/%3E%3Cpath d='m43 35 25 15-25 15z' fill='%23fff'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg:#07120f; --panel:#0d1d18; --panel2:#122820; --line:#203b30;
+      --text:#f2f7f4; --muted:#9bb0a5; --green:#39c98b; --green2:#1d9e6a;
+      --gold:#d8b66b; --danger:#ef7373; --radius:18px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:radial-gradient(circle at 50% -15%,#15382b 0,transparent 36%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    button,input{font:inherit}
+    button{cursor:pointer}
+    .app{max-width:1180px;margin:auto;min-height:100vh;padding-bottom:86px}
+    .topbar{height:70px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;border-bottom:1px solid rgba(148,190,168,.12);position:sticky;top:0;z-index:20;background:rgba(7,18,15,.91);backdrop-filter:blur(16px)}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:.5px;font-size:19px}
+    .brandmark{height:38px;width:38px;border-radius:13px;background:linear-gradient(145deg,#1c7654,#0b3025);display:grid;place-items:center;border:1px solid #347f60;box-shadow:0 5px 22px #0b8c5b33}
+    .brandmark svg{width:22px;height:22px}
+    .brand span span{color:var(--green)}
+    .top-actions{display:flex;align-items:center;gap:10px}
+    .icon-btn{height:40px;width:40px;border-radius:13px;border:1px solid var(--line);background:var(--panel);color:var(--text);display:grid;place-items:center}
+    .avatar{width:35px;height:35px;border-radius:50%;background:linear-gradient(135deg,#d6b76d,#427e63);display:grid;place-items:center;font-weight:800;color:#081610}
+    .layout{display:grid;grid-template-columns:220px minmax(0,1fr) 260px;gap:22px;padding:24px 22px}
+    .sidebar,.rightbar{position:sticky;top:94px;align-self:start}
+    .nav-list{display:grid;gap:7px}
+    .nav-item{width:100%;display:flex;align-items:center;gap:13px;padding:12px 14px;border:0;border-radius:13px;background:transparent;color:#b8c9c0;text-align:left;font-weight:650}
+    .nav-item svg{width:20px;height:20px;flex:none}
+    .nav-item.active,.nav-item:hover{background:#15372a;color:#eafff4}
+    .nav-item.active{box-shadow:inset 3px 0 var(--green)}
+    .side-card,.panel{background:linear-gradient(145deg,#10231c,#0b1915);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+    .side-card{margin-top:22px}
+    .side-card h3,.panel h3{font-size:14px;margin:0 0 9px}
+    .side-card p,.muted{font-size:12px;line-height:1.6;color:var(--muted);margin:0}
+    .main{min-width:0}
+    .welcome{display:flex;justify-content:space-between;align-items:end;margin:2px 0 18px;gap:10px}
+    .eyebrow{color:var(--green);font-size:11px;font-weight:800;letter-spacing:1.7px;text-transform:uppercase}
+    h1{font-size:26px;line-height:1.15;margin:6px 0 0;letter-spacing:-.6px}
+    .welcome p{margin:7px 0 0;color:var(--muted);font-size:13px}
+    .stories{display:flex;gap:14px;overflow-x:auto;padding:4px 1px 17px;scrollbar-width:none}
+    .stories::-webkit-scrollbar{display:none}
+    .story{min-width:62px;text-align:center;color:#c6d6ce;font-size:11px}
+    .story-ring{height:58px;width:58px;border-radius:50%;padding:3px;margin:0 auto 6px;background:linear-gradient(135deg,var(--green),#d6b76d)}
+    .story-ring div{height:100%;width:100%;border:2px solid var(--bg);border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#294d3d,#13251e);font-size:20px}
+    .story.add .story-ring{background:#284337}
+    .story.add .story-ring div{color:var(--green)}
+    .composer{display:flex;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:13px;margin-bottom:17px}
+    .composer-input{flex:1;min-width:0;border:1px solid #294438;background:#091712;color:var(--text);padding:12px 14px;border-radius:24px;text-align:left}
+    .composer-tools{display:flex;gap:7px}
+    .small-action{border:0;background:#173629;color:#c8e8d8;border-radius:12px;padding:10px;font-size:12px;font-weight:700}
+    .feed-head{display:flex;justify-content:space-between;align-items:center;margin:19px 1px 12px}
+    .feed-head h2{font-size:16px;margin:0}
+    .feed-head select{background:var(--panel);border:1px solid var(--line);color:#d9e8df;padding:8px 10px;border-radius:10px}
+    .post{background:linear-gradient(145deg,#10221b,#0b1915);border:1px solid var(--line);border-radius:19px;overflow:hidden;margin-bottom:17px}
+    .post-head{display:flex;align-items:center;gap:10px;padding:14px 15px}
+    .userpic{height:39px;width:39px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#d8b66b,#337a59);color:#102017;font-weight:850}
+    .user-meta{flex:1;min-width:0}
+    .user-meta strong{font-size:13px}
+    .user-meta small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+    .more{border:0;background:none;color:#9eb5a8;font-size:22px}
+    .post-text{font-size:13px;line-height:1.6;padding:0 15px 12px;color:#d9e5de}
+    .media{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#163e31,#10231d 50%,#284d3c);display:grid;place-items:center;overflow:hidden}
+    .media:before{content:"";position:absolute;width:65%;height:130%;border:1px solid #ffffff18;border-radius:50%;transform:rotate(-25deg)}
+    .media:after{content:"";position:absolute;width:45%;height:150%;border:1px solid #ffffff12;border-radius:50%;transform:rotate(35deg)}
+    .media.nature{background:linear-gradient(180deg,#6b9b86 0%,#315e49 48%,#142b22 100%)}
+    .media.city{background:linear-gradient(145deg,#253b4a,#172b2d 55%,#876e4a)}
+    .media.learning{background:linear-gradient(145deg,#244c55,#172d32 55%,#39765b)}
+    .media-art{position:relative;z-index:1;text-align:center;padding:20px}
+    .media-art .emoji{font-size:65px;filter:drop-shadow(0 10px 15px #0005)}
+    .media-art strong{display:block;font-size:15px;letter-spacing:.5px;margin-top:7px}
+    .play{position:absolute;z-index:2;height:52px;width:52px;border-radius:50%;background:#07120f99;border:1px solid #ffffff66;display:grid;place-items:center;backdrop-filter:blur(5px)}
+    .play svg{width:20px;height:20px;margin-left:3px}
+    .duration{position:absolute;right:12px;bottom:11px;z-index:3;background:#06100dcc;border-radius:6px;padding:4px 7px;font-size:10px}
+    .post-actions{display:flex;align-items:center;gap:17px;padding:12px 15px;color:#afc2b7}
+    .action{display:flex;align-items:center;gap:6px;border:0;background:none;color:inherit;font-size:12px;padding:3px}
+    .action svg{width:19px;height:19px}
+    .action.liked{color:#ff8291}
+    .save{margin-left:auto}
+    .rightbar .panel{margin-bottom:14px}
+    .trend{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid #20382e}
+    .trend:last-child{border:0;padding-bottom:0}
+    .trend strong{font-size:12px;display:block}
+    .trend small{font-size:10px;color:var(--muted)}
+    .suggest{display:flex;align-items:center;gap:9px;padding:9px 0}
+    .suggest .userpic{width:34px;height:34px;font-size:12px}
+    .suggest-info{flex:1;min-width:0}
+    .suggest-info strong{display:block;font-size:11px}
+    .suggest-info small{color:var(--muted);font-size:10px}
+    .follow{border:1px solid #286647;background:#123b2b;color:#bdf4d7;border-radius:9px;padding:6px 9px;font-size:10px;font-weight:750}
+    .footer-note{font-size:10px;color:#71877b;line-height:1.7;padding:5px 3px}
+    .mobile-nav{display:none}
+    .page{display:none}
+    .page.active{display:block}
+    .empty{border:1px dashed #315443;border-radius:18px;padding:30px;text-align:center;color:var(--muted);font-size:13px}
+    .profile-cover{height:120px;border-radius:18px;background:linear-gradient(110deg,#174a36,#1a2b27 55%,#9a7c45);margin-bottom:-35px}
+    .profile-info{position:relative;padding:0 18px 18px}
+    .profile-info .userpic{width:72px;height:72px;border:4px solid var(--panel);font-size:23px}
+    .profile-info h2{font-size:20px;margin:10px 0 3px}
+    .stats{display:flex;gap:22px;color:var(--muted);font-size:12px;margin-top:14px}
+    .stats strong{color:var(--text)}
+    .searchbox{width:100%;padding:13px 15px;border-radius:13px;border:1px solid var(--line);background:var(--panel);color:var(--text);outline:none}
+    .toast{position:fixed;left:50%;bottom:95px;transform:translateX(-50%);background:#e5fff1;color:#092116;padding:11px 16px;border-radius:12px;font-size:12px;font-weight:750;box-shadow:0 8px 30px #0007;display:none;z-index:50}
+    .modal{position:fixed;inset:0;background:#000a;display:none;place-items:center;padding:18px;z-index:60}
+    .modal.open{display:grid}
+    .modal-box{width:min(100%,440px);background:#0d1d18;border:1px solid #315342;border-radius:20px;padding:20px}
+    .modal-box h2{font-size:18px;margin:0 0 14px}
+    .modal-box textarea{width:100%;min-height:110px;resize:vertical;background:#081510;border:1px solid #2b493a;border-radius:12px;color:white;padding:12px;outline:none}
+    .modal-row{display:flex;justify-content:flex-end;gap:9px;margin-top:13px}
+    .primary{border:0;background:var(--green);color:#062015;font-weight:800;padding:10px 16px;border-radius:11px}
+    .secondary{border:1px solid var(--line);background:transparent;color:#d3e2da;padding:10px 14px;border-radius:11px}
+    @media(max-width:900px){.layout{grid-template-columns:190px minmax(0,1fr)}.rightbar{display:none}}
+    @media(max-width:640px){
+      .topbar{height:62px;padding:0 15px}.brand{font-size:17px}.layout{display:block;padding:17px 12px}.sidebar{display:none}
+      .welcome{align-items:start}h1{font-size:23px}.composer{padding:10px;gap:8px}.composer-tools .small-action{padding:9px 8px}
+      .post{border-radius:16px}.media{aspect-ratio:4/3}.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;height:70px;background:rgba(7,18,15,.96);backdrop-filter:blur(16px);border-top:1px solid #244235;z-index:30;justify-content:space-around;padding:7px 5px calc(7px + env(safe-area-inset-bottom))}
+      .mobile-nav button{border:0;background:none;color:#92a99c;display:grid;place-items:center;gap:3px;font-size:9px;min-width:49px}
+      .mobile-nav button.active{color:var(--green)}.mobile-nav svg{width:21px;height:21px}
+      .toast{bottom:82px}.footer-note{padding-bottom:12px}
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brandmark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 2.8 20 7v10l-8 4.2L4 17V7l8-4.2Z" stroke="#55dda0" stroke-width="1.6"/><path d="m10 8 6 4-6 4V8Z" fill="#f5fff9"/></svg>
+      </div>
+      <span>SAFE <span>DIGITAL</span></span>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" aria-label="Search" onclick="showPage('search')"><svg viewBox="0 0 24 24" width="19" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button>
+      <button class="icon-btn" aria-label="Notifications" onclick="notify('Notifications will be connected in the next stage.')"><svg viewBox="0 0 24 24" width="19" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button>
+      <div class="avatar">S</div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <nav class="nav-list">
+        <button class="nav-item active" data-page="home" onclick="showPage('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg>Home</button>
+        <button class="nav-item" data-page="explore" onclick="showPage('explore')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2.2 4.8-4.8 2.2 2.2-4.8z"/></svg>Explore</button>
+        <button class="nav-item" data-page="videos" onclick="showPage('videos')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg>Videos</button>
+        <button class="nav-item" data-page="saved" onclick="showPage('saved')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 4h12v17l-6-4-6 4z"/></svg>Saved</button>
+        <button class="nav-item" data-page="messages" onclick="showPage('messages')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 11.5a7.5 7.5 0 0 1-8 7.5 8.5 8.5 0 0 1-3.5-.8L4 20l1.3-3.8A7 7 0 0 1 4 12c0-4.1 3.6-7.5 8-7.5s8 3.1 8 7z"/></svg>Messages</button>
+        <button class="nav-item" data-page="profile" onclick="showPage('profile')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>My Profile</button>
+      </nav>
+      <div class="side-card">
+        <h3>A better world to share</h3>
+        <p>Discover videos, ideas and positive content from a global community.</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <section class="page active" id="page-home">
+        <div class="welcome">
+          <div><div class="eyebrow">Your global community</div><h1>Good to see you.</h1><p>Discover something positive today.</p></div>
+        </div>
+        <div class="stories" aria-label="Community stories">
+          <div class="story add"><div class="story-ring"><div>＋</div></div>Your story</div>
+          <div class="story"><div class="story-ring"><div>🌿</div></div>Nature</div>
+          <div class="story"><div class="story-ring"><div>🎨</div></div>Creative</div>
+          <div class="story"><div class="story-ring"><div>📚</div></div>Learning</div>
+          <div class="story"><div class="story-ring"><div>🌍</div></div>World</div>
+          <div class="story"><div class="story-ring"><div>🎬</div></div>Creators</div>
+        </div>
+        <div class="composer">
+          <div class="avatar">S</div>
+          <button class="composer-input" onclick="openComposer()">Share something with the world…</button>
+          <div class="composer-tools"><button class="small-action" onclick="openComposer()">＋ Post</button></div>
+        </div>
+        <div class="feed-head"><h2>Community feed</h2><select aria-label="Feed filter"><option>For you</option><option>Following</option><option>Latest</option></select></div>
+        <div id="feed">
+          <article class="post" data-post="1">
+            <div class="post-head"><div class="userpic">A</div><div class="user-meta"><strong>Ayesha Creates</strong><small>Global community · 12 min ago</small></div><button class="more" aria-label="More options" onclick="notify('More post options will be available soon.')">•••</button></div>
+            <div class="post-text">A little time in nature can make an ordinary day feel special. Share the good moments. 🌿</div>
+            <div class="media nature"><div class="media-art"><div class="emoji">🌄</div><strong>BEAUTY OF NATURE</strong></div><div class="play"><svg viewBox="0 0 24 24" fill="#fff"><path d="m8 5 12 7-12 7z"/></svg></div><span class="duration">0:32</span></div>
+            <div class="post-actions"><button class="action" onclick="toggleLike(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.8 8.8c0 5.2-8.8 10.2-8.8 10.2S3.2 14 3.2 8.8A4.5 4.5 0 0 1 12 6.5a4.5 4.5 0 0 1 8.8 2.3Z"/></svg><span>128</span></button><button class="action" onclick="notify('Comments will be connected in the next stage.')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 11.5a7.5 7.5 0 0 1-8 7.5 8.5 8.5 0 0 1-3.5-.8L4 20l1.3-3.8A7 7 0 0 1 4 12c0-4.1 3.6-7.5 8-7.5s8 3.1 8 7z"/></svg>18</button><button class="action" onclick="notify('Share feature will be connected soon.')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m14 5 5 5-5 5M19 10H9a5 5 0 0 0-5 5v4"/></svg>Share</button><button class="action save" onclick="toggleSave(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 4h12v17l-6-4-6 4z"/></svg></button></div>
+          </article>
+          <article class="post" data-post="2">
+            <div class="post-head"><div class="userpic" style="background:linear-gradient(135deg,#78a8bd,#31566c)">M</div><div class="user-meta"><strong>Marco Visuals</strong><small>Italy · 38 min ago</small></div><button class="more" aria-label="More options" onclick="notify('More post options will be available soon.')">•••</button></div>
+            <div class="post-text">Cities are full of stories. Which place would you love to visit one day? 🌍</div>
+            <div class="media city"><div class="media-art"><div class="emoji">🏙️</div><strong>EXPLORE THE WORLD</strong></div><div class="play"><svg viewBox="0 0 24 24" fill="#fff"><path d="m8 5 12 7-12 7z"/></svg></div><span class="duration">1:08</span></div>
+            <div class="post-actions"><button class="action" onclick="toggleLike(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.8 8.8c0 5.2-8.8 10.2-8.8 10.2S3.2 14 3.2 8.8A4.5 4.5 0 0 1 12 6.5a4.5 4.5 0 0 1 8.8 2.3Z"/></svg><span>94</span></button><button class="action" onclick="notify('Comments will be connected in the next stage.')">♡ Comment</button><button class="action" onclick="notify('Share feature will be connected soon.')">↗ Share</button><button class="action save" onclick="toggleSave(this)">♧</button></div>
+          </article>
+          <article class="post" data-post="3">
+            <div class="post-head"><div class="userpic" style="background:linear-gradient(135deg,#c49b70,#5a7959)">L</div><div class="user-meta"><strong>Learn Every Day</strong><small>Community · 1 hr ago</small></div><button class="more" aria-label="More options" onclick="notify('More post options will be available soon.')">•••</button></div>
+            <div class="post-text">Small steps, consistent effort, and curiosity can take you a long way. 📚</div>
+            <div class="media learning"><div class="media-art"><div class="emoji">📖</div><strong>LEARN SOMETHING NEW</strong></div><div class="play"><svg viewBox="0 0 24 24" fill="#fff"><path d="m8 5 12 7-12 7z"/></svg></div><span class="duration">2:14</span></div>
+            <div class="post-actions"><button class="action" onclick="toggleLike(this)">♡ <span>56</span></button><button class="action" onclick="notify('Comments will be connected in the next stage.')">♡ Comment</button><button class="action" onclick="notify('Share feature will be connected soon.')">↗ Share</button><button class="action save" onclick="toggleSave(this)">♧</button></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="page" id="page-explore">
+        <div class="welcome"><div><div class="eyebrow">Discover</div><h1>Explore</h1><p>Find ideas, creators and new interests.</p></div></div>
+        <input class="searchbox" placeholder="Search creators, topics or hashtags…" oninput="filterExplore(this.value)">
+        <div class="feed-head"><h2>Popular topics</h2></div>
+        <div class="stories" style="flex-wrap:wrap"><div class="story"><div class="story-ring"><div>🌿</div></div>Nature</div><div class="story"><div class="story-ring"><div>🎓</div></div>Education</div><div class="story"><div class="story-ring"><div>🎨</div></div>Art</div><div class="story"><div class="story-ring"><div>⚽</div></div>Sports</div><div class="story"><div class="story-ring"><div>🍲</div></div>Food</div><div class="story"><div class="story-ring"><div>✍️</div></div>Poetry</div></div>
+        <div class="empty" id="explore-result">Explore content and creator discovery will connect to the platform database in the next stage.</div>
+      </section>
+
+      <section class="page" id="page-videos">
+        <div class="welcome"><div><div class="eyebrow">Watch & discover</div><h1>Videos</h1><p>Short and long videos from the community.</p></div></div>
+        <div class="empty">The video experience is shown in the home feed. Real video playback and uploads will be connected to secure video storage in the next stage.</div>
+      </section>
+
+      <section class="page" id="page-saved">
+        <div class="welcome"><div><div class="eyebrow">Your collection</div><h1>Saved posts</h1><p>Keep the things you want to revisit.</p></div></div>
+        <div class="empty" id="saved-list">Your saved posts will appear here.</div>
+      </section>
+
+      <section class="page" id="page-messages">
+        <div class="welcome"><div><div class="eyebrow">Stay connected safely</div><h1>Messages</h1><p>Messaging will use requests, reporting and privacy controls.</p></div></div>
+        <div class="panel"><h3>Controlled messaging</h3><p class="muted">Private messaging is planned with message requests, block and report tools, and extra safeguards for younger users. Messaging is not connected in this preview.</p></div>
+      </section>
+
+      <section class="page" id="page-profile">
+        <div class="welcome"><div><div class="eyebrow">Your space</div><h1>My profile</h1></div></div>
+        <div class="panel" style="padding:0;overflow:hidden"><div class="profile-cover"></div><div class="profile-info"><div class="userpic">S</div><h2>Your Name</h2><div class="muted">@yourusername · Welcome to SAFE DIGITAL</div><p class="muted" style="margin-top:10px">Share your ideas, creativity and positive moments with the world.</p><div class="stats"><span><strong>0</strong> Posts</span><span><strong>0</strong> Followers</span><span><strong>0</strong> Following</span></div><button class="primary" style="margin-top:16px" onclick="notify('Profile editing will be connected after account setup.')">Edit profile</button></div></div>
+      </section>
+
+      <section class="page" id="page-search">
+        <div class="welcome"><div><div class="eyebrow">Find your community</div><h1>Search</h1><p>Look for creators and topics.</p></div></div>
+        <input class="searchbox" placeholder="Search SAFE DIGITAL…" oninput="notifySearch(this.value)">
+        <div class="empty" id="search-result" style="margin-top:15px">Search will connect to users, posts and hashtags after the database is added.</div>
+      </section>
+    </main>
+
+    <aside class="rightbar">
+      <div class="panel"><h3>Trending topics</h3>
+        <div class="trend"><div><strong>#PositiveLiving</strong><small>Ideas & inspiration</small></div><span class="muted">↗</span></div>
+        <div class="trend"><div><strong>#NatureWorld</strong><small>Explore the outdoors</small></div><span class="muted">↗</span></div>
+        <div class="trend"><div><strong>#LearnTogether</strong><small>Knowledge & skills</small></div><span class="muted">↗</span></div>
+      </div>
+      <div class="panel"><h3>Creators to discover</h3>
+        <div class="suggest"><div class="userpic">A</div><div class="suggest-info"><strong>Ayesha Creates</strong><small>Creative videos</small></div><button class="follow" onclick="toggleFollow(this)">Follow</button></div>
+        <div class="suggest"><div class="userpic" style="background:linear-gradient(135deg,#78a8bd,#31566c)">M</div><div class="suggest-info"><strong>Marco Visuals</strong><small>Travel & culture</small></div><button class="follow" onclick="toggleFollow(this)">Follow</button></div>
+        <div class="suggest"><div class="userpic" style="background:linear-gradient(135deg,#c49b70,#5a7959)">L</div><div class="suggest-info"><strong>Learn Every Day</strong><small>Education</small></div><button class="follow" onclick="toggleFollow(this)">Follow</button></div>
+      </div>
+      <div class="footer-note">SAFE DIGITAL · A Better World to Share<br>Community safety matters. Report harmful content and respect others.<br><br>Preview version · Not connected to a live backend.</div>
+    </aside>
+  </div>
+</div>
+
+<nav class="mobile-nav" aria-label="Main navigation">
+  <button class="active" data-page="home" onclick="showPage('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg>Home</button>
+  <button data-page="explore" onclick="showPage('explore')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2.2 4.8-4.8 2.2 2.2-4.8z"/></svg>Explore</button>
+  <button onclick="openComposer()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Create</button>
+  <button data-page="videos" onclick="showPage('videos')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg>Videos</button>
+  <button data-page="profile" onclick="showPage('profile')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profile</button>
+</nav>
+
+<div class="modal" id="composer-modal" role="dialog" aria-modal="true" aria-labelledby="composer-title">
+  <div class="modal-box">
+    <h2 id="composer-title">Create a post</h2>
+    <textarea id="post-text" placeholder="Share something positive with the community…"></textarea>
+    <div class="modal-row"><button class="secondary" onclick="closeComposer()">Cancel</button><button class="primary" onclick="publishDemoPost()">Preview post</button></div>
+    <p class="muted" style="margin-top:12px">Preview only: posts are not uploaded or saved to a server yet.</p>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+  let toastTimer;
+  function notify(message){
+    const t=document.getElementById('toast');t.textContent=message;t.style.display='block';
+    clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.style.display='none',2600);
+  }
+  function showPage(name){
+    document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+name));
+    document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===name));
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  function toggleLike(btn){
+    const liked=btn.classList.toggle('liked');
+    const span=btn.querySelector('span');
+    if(span){let n=parseInt(span.textContent,10)||0;span.textContent=liked?n+1:n-1;}
+    else btn.innerHTML=liked?'♥ Liked':'♡ Like';
+  }
+  function toggleSave(btn){
+    const saved=btn.dataset.saved!=='yes';btn.dataset.saved=saved?'yes':'no';
+    btn.style.color=saved?'var(--green)':'';
+    btn.innerHTML=saved?'▣':'♧';
+    notify(saved?'Added to your saved list.':'Removed from saved list.');
+  }
+  function toggleFollow(btn){
+    const following=btn.textContent==='Following';btn.textContent=following?'Follow':'Following';
+    btn.style.background=following?'#123b2b':'#24382f';btn.style.color=following?'#bdf4d7':'#fff';
+  }
+  function openComposer(){document.getElementById('composer-modal').classList.add('open');}
+  function closeComposer(){document.getElementById('composer-modal').classList.remove('open');}
+  function publishDemoPost(){
+    const text=document.getElementById('post-text').value.trim();
+    if(!text){notify('Please write something first.');return;}
+    const article=document.createElement('article');article.className='post';
+    const safeText=document.createElement('div');safeText.className='post-text';safeText.textContent=text;
+    const head=document.createElement('div');head.className='post-head';
+    head.innerHTML='<div class="userpic">S</div><div class="user-meta"><strong>Your preview post</strong><small>Just now · Local preview</small></div>';
+    article.append(head,safeText);
+    document.getElementById('feed').prepend(article);
+    document.getElementById('post-text').value='';closeComposer();showPage('home');
+    notify('Your post preview has been added on this device.');
+  }
+  function filterExplore(value){
+    const box=document.getElementById('explore-result');
+    box.textContent=value?'Searching for “'+value+'” will work after database connection.':'Explore content and creator discovery will connect to the platform database in the next stage.';
+  }
+  function notifySearch(value){
+    document.getElementById('search-result').textContent=value?'Search for “'+value+'” is a preview. Live results need the database.':'Search will connect to users, posts and hashtags after the database is added.';
+  }
+</script>
+</body>
+</html>
